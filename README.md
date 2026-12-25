@@ -57,3 +57,9 @@ streamlit run app.py
 - Paused runs are lost when the app restarts
 - Tested on only one resume and job description
 - The AI can still make things up, so check every suggestion
+
+## Future improvements
+- Truth check node
+- Redo with feedback
+- Testing on more resumes
+- PDF upload

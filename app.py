@@ -6,10 +6,12 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
+from dotenv import load_dotenv
 import os
+load_dotenv()
 
-model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',api_key=os.getenv('GEMINI_API_KEY'))
-
+#model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',api_key=os.getenv('GEMINI_API_KEY'))
+model = ChatGoogleGenerativeAI(model='gemini-3.8-flash', api_key=os.getenv('GEMINI_API_KEY'))
 
 class Change(BaseModel):
     old:str=Field(description='one line copied exactly from the resume')

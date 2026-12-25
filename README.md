@@ -44,3 +44,11 @@ streamlit run app.py
 | Suggestions would vanish on Streamlit reruns | Saved the result in `st.session_state` |
 | Two classes had the same name | Renamed to `Change` and `Changes` |
 | State key didn't match the returned key | Used `final_resume` in both |
+
+
+## Before and after (one test resume)
+| Before | After |
+|---|---|
+| "...Google Gemini, and LangChain to automate response generation." | "Developed a chatbot using Python and Gemini." |
+| "...optimizing feature selection and model evaluation metrics." | "Developed a predictive model for house prices." |
+

@@ -52,3 +52,8 @@ streamlit run app.py
 | "...Google Gemini, and LangChain to automate response generation." | "Developed a chatbot using Python and Gemini." |
 | "...optimizing feature selection and model evaluation metrics." | "Developed a predictive model for house prices." |
 
+## Limitations
+- Text input only
+- Paused runs are lost when the app restarts
+- Tested on only one resume and job description
+- The AI can still make things up, so check every suggestion

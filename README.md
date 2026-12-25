@@ -35,3 +35,12 @@ Run:
 ```
 streamlit run app.py
 ```
+## Problems faced and fixes
+| Problem | Fix |
+|---|---|
+| AI added claims not in the resume (such as LangChain) | Stricter prompt and field description |
+| "API key required" error | Set up the API key correctly |
+| Old model name (`gemini-2.5-flash`) | Changed to `gemini-3.8-flash` |
+| Suggestions would vanish on Streamlit reruns | Saved the result in `st.session_state` |
+| Two classes had the same name | Renamed to `Change` and `Changes` |
+| State key didn't match the returned key | Used `final_resume` in both |

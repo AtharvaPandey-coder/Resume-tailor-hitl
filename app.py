@@ -11,13 +11,13 @@ import os
 model=ChatGoogleGenerativeAI(model='gemini-2.5-flash',api_key=os.getenv('GEMINI_API_KEY'))
 
 
-class Changes(BaseModel):
+class Change(BaseModel):
     old:str=Field(description='one line copied exactly from the resume')
     new:str=Field(description='improved version of that line that should add in the resume and adds value to the resume')
 
 
 class Changes(BaseModel):
-    changes:list[Changes]=Field(description='Up to 5 lines edit with this job')
+    changes:list[Change]=Field(description='Up to 5 lines edit with this job')
 
 
 structure_llm=model.with_structured_output(Changes)
@@ -39,6 +39,17 @@ RESUME:\n{state['resume']}\nJOB:\n{state['jd']}
     result=structure_llm.invoke(prompt)
     return{'changes':[c.model_dump() for c in result.changes  if c.old in state['resume']]}
     
+def review(state:State):
+    approves=interrupt(state['changes'])
+    text=state['resume']
+
+    for c in approves:
+        text=text.replace(c['old'],c['new'])
+
+    return {'final':text}
+
+
+
 
 
 def build_graph():

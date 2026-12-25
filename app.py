@@ -34,9 +34,18 @@ class State(TypedDict):
 
 def suggest(state:State):
     prompt=f"""
-Suggest up to 5 resume line edits for this job. \n
-old must be copied exactly from the resume. Do not invent anything.\n
-RESUME:\n{state['resume']}\nJOB:\n{state['jd']}
+Suggest up to 5 resume line edits for this job.
+Rules:
+- 'old' must be copied exactly from the resume.
+- 'new' may only rephrase facts already in the resume.
+- Never add a skill, tool, task or number that is not in the resume,
+  even if the job description asks for it.
+
+RESUME:
+{state['resume']}
+
+JOB:
+{state['jd']}
 """
     result=structure_llm.invoke(prompt)
     return{'changes':[c.model_dump() for c in result.changes  if c.old in state['resume']]}
@@ -75,10 +84,15 @@ graph=st.session_state.graph
 resume=st.text_area('Past the resume here',height=250)
 jd_text=st.text_area('Paste Job description',height=250)
 
-if st.button('Tailor Resume') and resume and jd_text:
-    st.session_state.id=str(uuid.uuid4())
-    config={'configurable':{'thread_id':st.session_state.id}}
-    st.session_state.result=graph.invoke({'resume':resume,'jd':jd_text},config=config)
+if st.button('Tailor Resume'):
+    if not resume or not jd_text:
+        st.warning('One of the boxes is empty')
+    else:
+        st.session_state.id=str(uuid.uuid4())
+        config={'configurable':{'thread_id':st.session_state.id}}
+        with st.spinner('Asking Gemini...'):
+            st.session_state.result=graph.invoke({'resume':resume,'jd':jd_text},config=config)
+        st.write(st.session_state.result)     # temporary: shows what the graph returned
 
 if 'result' in st.session_state:
     result=st.session_state.result

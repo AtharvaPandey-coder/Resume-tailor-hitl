@@ -20,3 +20,18 @@ START → suggest → review (pause) → END
 
 A checkpointer (`InMemorySaver`) and a `thread_id` remember the paused run.
 
+## Tech stack
+Python, LangGraph, Gemini, Pydantic, Streamlit
+
+## Setup
+```
+pip install streamlit langgraph langchain-google-genai pydantic python-dotenv
+```
+Create a `.env` file:
+```
+GEMINI_API_KEY=your_key_here
+```
+Run:
+```
+streamlit run app.py
+```

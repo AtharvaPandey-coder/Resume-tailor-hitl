@@ -9,6 +9,12 @@ from langgraph.types import interrupt, Command
 
 
 
+class State(TypedDict):
+    resume:str
+    jd:str
+    changes:list
+    final_resume:str
+
 
 
 

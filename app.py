@@ -16,9 +16,8 @@ class Changes(BaseModel):
     new:str=Field(description='improved version of that line that should add in the resume and adds value to the resume')
 
 
-
-
-
+class Changes(BaseModel):
+    changes:list[Changes]=Field(description='Up to 5 lines edit with this job')
 
 
 

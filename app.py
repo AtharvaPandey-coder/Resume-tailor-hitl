@@ -61,6 +61,49 @@ def build_graph():
 
     return g.compile(checkpointer=InMemorySaver())
 
+## UI Code
+
+st.set_page_config(page_title='Resume Tailor Project')
+
+
+if 'graph' not in st.session_state:
+    st.session_state.graph=build_graph()
+graph=st.session_state.graph
+
+resume=st.text_area('Past the resume here',height=250)
+jd_text=st.text_area('Paste Job description',height=250)
+
+if st.button('Tailor Resume') and resume and jd_text:
+    st.session_state.id=str(uuid.uuid4())
+    config={'configurable':{'thread_id':st.session_state.id}}
+    st.session_state.result=graph.invoke({'resume':resume,'jd':jd_text},config=config)
+
+if 'result' in st.session_state:
+    result=st.session_state.result
+    config={'configurable':{'thread_id':st.session_state.id}}
+
+    if '__interrupt__' in result:
+        approves=[]
+        for i ,c in enumerate(result['__interrupt__'][0].value):
+            st.write(f"Old -- {c['old']}")
+            st.write(f"New -- {c['new']}")
+
+            if st.checkbox('Approve',key=f'{st.session_state.id}--{i}'):
+                approves.append(c)
+
+        if st.button('Apply'):
+            st.session_state.result=graph.invoke(Command(resume=approves),config=config)
+            st.rerun()
+    else:
+        st.text_area('Tailored resume', result['final_resume'], height=300)
+
+
+
+
+
+
+
+
 
 
 

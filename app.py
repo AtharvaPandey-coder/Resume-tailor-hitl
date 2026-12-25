@@ -15,7 +15,7 @@ model = ChatGoogleGenerativeAI(model='gemini-3.8-flash', api_key=os.getenv('GEMI
 
 class Change(BaseModel):
     old:str=Field(description='one line copied exactly from the resume')
-    new:str=Field(description='improved version of that line that should add in the resume and adds value to the resume')
+    new:str=Field(description='clearer wording of the same facts, with nothing added')
 
 
 class Changes(BaseModel):

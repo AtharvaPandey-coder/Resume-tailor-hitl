@@ -20,7 +20,7 @@ class Changes(BaseModel):
     changes:list[Changes]=Field(description='Up to 5 lines edit with this job')
 
 
-llm=model.with_structured_output(Changes)
+structure_llm=model.with_structured_output(Changes)
 
 
 class State(TypedDict):
@@ -31,8 +31,14 @@ class State(TypedDict):
 
 
 def suggest(state:State):
-
-
+    prompt=f"""
+Suggest up to 5 resume line edits for this job. \n
+old must be copied exactly from the resume. Do not invent anything.\n
+RESUME:\n{state['resume']}\nJOB:\n{state['jd']}
+"""
+    result=structure_llm.invoke(prompt)
+    return{'changes':[c.model_dump() for c in result.changes  if c.old in state['resume']]}
+    
 
 
 def build_graph():

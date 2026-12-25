@@ -2,6 +2,7 @@
 
 A human-in-the-loop AI agent that suggests resume edits for a job description.
 **Nothing changes until you approve it.**
+
 ## Features
 - Suggests up to 5 line edits for a job description
 - Shows each old line with its new version
@@ -35,6 +36,7 @@ Run:
 ```
 streamlit run app.py
 ```
+
 ## Problems faced and fixes
 | Problem | Fix |
 |---|---|
@@ -44,7 +46,6 @@ streamlit run app.py
 | Suggestions would vanish on Streamlit reruns | Saved the result in `st.session_state` |
 | Two classes had the same name | Renamed to `Change` and `Changes` |
 | State key didn't match the returned key | Used `final_resume` in both |
-
 
 ## Before and after (one test resume)
 | Before | After |
@@ -57,6 +58,12 @@ streamlit run app.py
 - Paused runs are lost when the app restarts
 - Tested on only one resume and job description
 - The AI can still make things up, so check every suggestion
+
+## Future improvements
+- Truth check node
+- Redo with feedback
+- Testing on more resumes
+- PDF upload
 
 ## Future improvements
 - Truth check node

@@ -49,13 +49,18 @@ def review(state:State):
     return {'final':text}
 
 
-
-
-
 def build_graph():
     g=StateGraph(State)
     g.add_node('suggest',suggest)
-    g.add_node('')
+    g.add_node('review',review)
+
+    #Adding Edges
+    g.add_edge(START,'sugget')
+    g.add_edge('suggest','review')
+    g.add_edge('review',END)
+
+    return g.compile(checkpointer=InMemorySaver)
+
 
 
 

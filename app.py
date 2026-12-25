@@ -46,7 +46,7 @@ def review(state:State):
     for c in approves:
         text=text.replace(c['old'],c['new'])
 
-    return {'final':text}
+    return {'final_resume':text}
 
 
 def build_graph():
@@ -55,11 +55,11 @@ def build_graph():
     g.add_node('review',review)
 
     #Adding Edges
-    g.add_edge(START,'sugget')
+    g.add_edge(START,'suggest')
     g.add_edge('suggest','review')
     g.add_edge('review',END)
 
-    return g.compile(checkpointer=InMemorySaver)
+    return g.compile(checkpointer=InMemorySaver())
 
 
 

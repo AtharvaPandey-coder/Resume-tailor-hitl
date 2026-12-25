@@ -20,10 +20,7 @@ class Changes(BaseModel):
     changes:list[Changes]=Field(description='Up to 5 lines edit with this job')
 
 
-
-
-
-
+llm=model.with_structured_output(Changes)
 
 
 class State(TypedDict):
